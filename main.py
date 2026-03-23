@@ -9,9 +9,9 @@ from flask import Flask
 from eth_account import Account
 
 # --- تنظیمات شما ---
-TARGET_ADDRESSES = ["آدرس_اول", "آدرس_دوم"] # آدرس‌های خودت را اینجا بگذار
-TELEGRAM_TOKEN = "توکن_بات_شما"
-CHAT_ID = "آیدی_عددی_شما"
+TARGET_ADDRESSES = ["0x170d783F49f517F64b4672b6530064b195176099", "0x967e9989a581a34875bE1BD49944feD277Ada7F4"] # آدرس‌های خودت را اینجا بگذار
+TELEGRAM_TOKEN = "8616264397:AAGzauvZsP_3VHMrjllvJb-9PrfhPB6eA4c"
+CHAT_ID = "@wallexpo"
 
 app = Flask(__name__)
 Account.enable_unaudited_hdwallet_features()
