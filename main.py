@@ -9,8 +9,8 @@ from eth_account import Account
 
 # --- تنظیمات شما ---
 TARGET_ADDRESS = os.getenv("TARGET_ADDRESS", "آدرس_ولت_خودت").lower().strip()
-TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN", "توکن_بات")
-CHAT_ID = os.getenv("CHAT_ID", "آیدی_عددی")
+TELEGRAM_TOKEN = os.getenv("8616264397:AAGzauvZsP_3VHMrjllvJb-9PrfhPB6eA4c")
+CHAT_ID = os.getenv("@wallexpo")
 
 app = Flask(__name__)
 
