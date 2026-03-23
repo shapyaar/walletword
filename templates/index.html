@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مانیتورینگ بازیابی دارایی</title>
+    <meta http-equiv="refresh" content="10"> <style>
+        body { background: #0f172a; color: #f8fafc; font-family: Tahoma, sans-serif; text-align: center; padding: 50px; }
+        .container { max-width: 800px; margin: auto; background: #1e293b; padding: 20px; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+        .stat-box { display: flex; justify-content: space-around; margin-top: 20px; }
+        .stat-item { background: #334155; padding: 15px; border-radius: 10px; width: 30%; }
+        .highlight { color: #38bdf8; font-size: 1.2em; font-weight: bold; }
+        .phrase-box { margin-top: 30px; padding: 15px; background: #000; color: #10b981; border-radius: 5px; font-family: monospace; word-break: break-all; }
+        .target { color: #fbbf24; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 سیستم بازیابی خودکار</h1>
+        <p class="target">هدف: {{ target }}</p>
+        
+        <div class="stat-box">
+            <div class="stat-item">تلاش کل<br><span class="highlight">{{ "{:,}".format(stats.total_attempts) }}</span></div>
+            <div class="stat-item">ترکیب معتبر<br><span class="highlight">{{ "{:,}".format(stats.valid_mnemonics) }}</span></div>
+            <div class="stat-item">ساعت فعالیت<br><span class="highlight">{{ uptime }}</span></div>
+        </div>
+
+        <h3>آخرین عبارت بررسی شده:</h3>
+        <div class="phrase-box">{{ stats.last_phrase }}</div>
+        <p style="font-size: 0.8em;">آدرس متناظر: {{ stats.last_address }}</p>
+        
+        <p style="color: #64748b;">صفحه هر ۱۰ ثانیه به‌روزرسانی می‌شود.</p>
+    </div>
+</body>
+</html>
