@@ -3,18 +3,17 @@ import time
 import requests
 import threading
 import os
-from flask import Flask, render_template
+import random  # اضافه شد برای حل مشکل AttributeError
+from flask import Flask, render_template_string
 from eth_account import Account
 
 # --- تنظیمات شما ---
-# این مقادیر را می‌توانید اینجا بنویسید یا در پنل Koyeb به عنوان Environment Variables ست کنید
-TARGET_ADDRESS = os.getenv("TARGET_ADDRESS", "آدرس_ولت_خودت_را_اینجا_بگذار").lower().strip()
-TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN", "توکن_بات_تلگرام")
-CHAT_ID = os.getenv("CHAT_ID", "آیدی_عددی_تلگرام")
+TARGET_ADDRESS = os.getenv("TARGET_ADDRESS", "آدرس_ولت_خودت").lower().strip()
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN", "توکن_بات")
+CHAT_ID = os.getenv("CHAT_ID", "آیدی_عددی")
 
 app = Flask(__name__)
 
-# حافظه موقت برای آمار (با ریست شدن سرور صفر می‌شود)
 stats = {
     "total_attempts": 0,
     "valid_mnemonics": 0,
@@ -37,8 +36,8 @@ def recovery_worker():
     
     while True:
         stats["total_attempts"] += 1
-        # تولید ترکیب تصادفی
-        phrase = " ".join(mnemonic.random.sample(words_list, 12))
+        # اصلاح شده: استفاده از random.sample به جای mnemonic.random.sample
+        phrase = " ".join(random.sample(words_list, 12))
         
         if mnemo.check(phrase):
             stats["valid_mnemonics"] += 1
@@ -49,26 +48,21 @@ def recovery_worker():
                 stats["last_phrase"] = phrase
                 stats["last_address"] = addr
                 
-                # اگر پیدا شد
                 if addr == TARGET_ADDRESS:
                     found_msg = f"🎯 پیدا شد!\nWords: {phrase}\nAddr: {addr}"
                     send_telegram(found_msg)
-                    # ذخیره در یک فایل برای احتیاط
-                    with open("found.txt", "a") as f: f.write(found_msg + "\n")
                     break
                 
-                # گزارش وضعیت هر ۱۰۰ هزار تست معتبر به تلگرام
                 if stats["valid_mnemonics"] % 100000 == 0:
-                    send_telegram(f"✅ سرور زنده است.\nتست‌های انجام شده: {stats['total_attempts']}")
+                    send_telegram(f"✅ وضعیت: {stats['total_attempts']} تست انجام شد.")
             except: continue
 
 @app.route('/')
 def index():
     uptime = round((time.time() - stats["start_time"]) / 3600, 2)
-    return render_template('index.html', stats=stats, target=TARGET_ADDRESS, uptime=uptime)
+    return f"Attempts: {stats['total_attempts']} | Valid: {stats['valid_mnemonics']} | Uptime: {uptime}h"
 
 if __name__ == "__main__":
-    # شروع جستجو در پس‌زمینه
     threading.Thread(target=recovery_worker, daemon=True).start()
-    # شروع سرور وب روی پورت ۸۰۸۰ (پیش‌فرض کویب)
-    app.run(host='0.0.0.0', port=8080)
+    # تغییر پورت به 8000 برای هماهنگی با Health Check کویب
+    app.run(host='0.0.0.0', port=8000)
