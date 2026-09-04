@@ -10,7 +10,7 @@ from eth_account import Account
 
 # --- تنظیمات شما ---
 TARGET_ADDRESSES = ["0x170d783F49f517F64b4672b6530064b195176099", "0x967e9989a581a34875bE1BD49944feD277Ada7F4"] # آدرس‌های خودت را اینجا بگذار
-TELEGRAM_TOKEN = "8616264397:AAGzauvZsP_3VHMrjllvJb-9PrfhPB6eA4c"
+TELEGRAM_TOKEN = "8644566801:AAGlL5vD4o4IvtV4yYHiukuLqLMfC1ouEMY"
 CHAT_ID = -1003533610913
 
 app = Flask(__name__)
