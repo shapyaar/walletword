@@ -10,8 +10,8 @@ from eth_account import Account
 
 # --- تنظیمات شما ---
 TARGET_ADDRESSES = ["0x170d783F49f517F64b4672b6530064b195176099", "0x967e9989a581a34875bE1BD49944feD277Ada7F4"] # آدرس‌های خودت را اینجا بگذار
-TELEGRAM_TOKEN = "8823007675:AAGjFDS_tNHUqIvFhA0ypoHCkxHq7j5_Cfs"
-CHAT_ID = -1003533610913
+TELEGRAM_TOKEN = os.environ["TELEGRAM_TOKEN"]
+CHAT_ID = int(os.environ["CHAT_ID"])
 
 app = Flask(__name__)
 Account.enable_unaudited_hdwallet_features()
